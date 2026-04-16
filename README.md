@@ -4,8 +4,16 @@
 
 ## Install dependencies
 
+### From source (recommended)
+
 ```bash
-pip install sympy numpy scipy
+pip install -e .[sci]
+```
+
+### Or with requirements file
+
+```bash
+pip install -r requirements.txt
 ```
 
 ## Library layout
@@ -70,3 +78,4 @@ print(flux)
 - Most APIs accept either SymPy expressions or Python callables.
 - Symbolic execution is attempted first, then numerical fallback is used when enabled.
 - Integral-theorem verification helpers are provided in `calc3.vector_fields`.
+- If imports fail due to missing dependencies, `calc3` raises a clear installation hint.
