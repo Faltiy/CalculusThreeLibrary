@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calc3"
+version = "0.1.0"
+description = "University-level Calculus III toolkit with symbolic and numerical workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "sympy>=1.12",
+]
+
+[project.optional-dependencies]
+sci = ["scipy>=1.10"]
+
+authors = [
+  {name = "calc3 contributors"}
+]
+
+[tool.setuptools]
+packages = ["calc3"]
