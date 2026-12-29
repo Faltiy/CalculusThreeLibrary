@@ -5,8 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable, Sequence, Union
 
-import numpy as np
 import sympy as sp
+
+from ._integrate import integrate
 
 Number = Union[int, float, sp.Expr]
 
@@ -73,15 +74,7 @@ class ParametricCurve:
         Assumptions:
             Curve is rectifiable on [t0,t1].
         """
-        integrand = self.speed()
-        try:
-            return sp.integrate(integrand, (self.t, t0, t1))
-        except Exception:
-            if not numeric_fallback:
-                raise
-            f = sp.lambdify(self.t, integrand, "numpy")
-            grid = np.linspace(float(t0), float(t1), 4001)
-            return float(np.trapz(f(grid), grid))
+        return integrate(self.speed(), (self.t, t0, t1), numeric_fallback=numeric_fallback)
 
     def unit_tangent(self, tval=None):
         """Compute unit tangent T = r'/||r'||."""
