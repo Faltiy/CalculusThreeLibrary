@@ -4,8 +4,16 @@
 
 ## Install dependencies
 
+### From source (recommended)
+
 ```bash
-pip install sympy numpy scipy
+pip install -e .
+```
+
+### Or with requirements file
+
+```bash
+pip install -r requirements.txt
 ```
 
 ## Library layout
@@ -13,6 +21,7 @@ pip install sympy numpy scipy
 ```text
 calc3/
     __init__.py
+    _integrate.py
     vector.py
     scalar.py
     curves.py
@@ -70,3 +79,12 @@ print(flux)
 - Most APIs accept either SymPy expressions or Python callables.
 - Symbolic execution is attempted first, then numerical fallback is used when enabled.
 - Integral-theorem verification helpers are provided in `calc3.vector_fields`.
+- If imports fail due to missing dependencies, `calc3` raises a clear installation hint.
+
+## Quality gates
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+CI is configured in `.github/workflows/tests.yml` to run the unit suite on push/PR.
