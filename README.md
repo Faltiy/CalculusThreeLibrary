@@ -88,3 +88,7 @@ python -m unittest discover -s tests -v
 ```
 
 CI is configured in `.github/workflows/tests.yml` to run the unit suite on push/PR.
+
+## Acknowledgments
+
+Built with help from OpenAI Codex and Claude Code.
